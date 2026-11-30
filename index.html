@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Styled by Joy — Personal Styling Airbnb Experience Guide</title>
+  <meta name="description" content="A step-by-step playbook for turning personal styling & thrift curating in Nairobi into an Airbnb Experience." />
+  <meta property="og:title" content="Styled by Joy — Personal Styling on Airbnb" />
+  <meta property="og:description" content="How to turn your eye for outfits, thrifting & personal shopping into a Nairobi Airbnb Experience (3-hour flow, earnings calculator & ready-to-copy templates)." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-warm: #F3ECE1;
+      --ink: #1E1916;
+      --ink-soft: #5C534C;
+      --ink-muted: #8A7F75;
+      --terracotta: #C4552D;
+      --terracotta-dark: #A3421F;
+      --terracotta-tint: #FCEEE8;
+      --sage: #3D5A45;
+      --sage-tint: #E9F0EB;
+      --border: #E6DDD0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 20px rgba(30, 25, 22, 0.04);
+      --shadow-md: 0 12px 32px rgba(30, 25, 22, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: 16px;
+      padding-bottom: 64px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Pill Nav */
+    .topbar {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      margin-top: 14px;
+    }
+
+    .topbar-inner {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 8px;
+      display: flex;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .topbar-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .topbar a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .topbar a:hover {
+      color: var(--ink);
+      background: var(--surface-warm);
+    }
+
+    .topbar a.cta-pill {
+      background: var(--terracotta);
+      color: #fff;
+    }
+
+    .topbar a.cta-pill:hover {
+      background: var(--terracotta-dark);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--terracotta);
+      background: var(--terracotta-tint);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 6vw, 3.25rem);
+      margin-bottom: 16px;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    .hero p.lead {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      color: var(--ink-soft);
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* Name Your Skill Banner */
+    .terms-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .terms-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .terms-card h2 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .terms-card p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .role-badge {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-badge span {
+      color: var(--terracotta);
+    }
+
+    /* Section Headers */
+    section {
+      margin-top: 44px;
+      scroll-margin-top: 76px;
+    }
+
+    .section-head {
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 4vw, 1.9rem);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--ink-soft);
+      font-size: 0.96rem;
+    }
+
+    /* Why It Works Grid */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .why-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--terracotta-tint);
+      color: var(--terracotta);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .why-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    /* Timeline / 3-Hour Flow */
+    .timeline {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-item:first-child {
+      padding-top: 4px;
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
+    .time-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--terracotta);
+      background: var(--terracotta-tint);
+      border-radius: 8px;
+      padding: 6px 8px;
+      text-align: center;
+      height: fit-content;
+      line-height: 1.3;
+    }
+
+    .step-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .step-body p {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+    }
+
+    .tip-banner {
+      margin-top: 14px;
+      background: var(--sage-tint);
+      color: var(--sage);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* Earnings Calculator */
+    .calc-card {
+      background: var(--ink);
+      color: #FAF6F0;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 620px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-group {
+      margin-bottom: 18px;
+    }
+
+    .slider-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      color: #DFD7CE;
+    }
+
+    .slider-label strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #3A322D;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--terracotta);
+      border: 3px solid #FAF6F0;
+      cursor: pointer;
+    }
+
+    .calc-result {
+      background: #2B2420;
+      border: 1px solid #3E352F;
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .calc-sub {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #B6AAA0;
+      margin-bottom: 6px;
+    }
+
+    .calc-big {
+      font-family: 'Fraunces', serif;
+      font-size: 2.3rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .calc-kes {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #F2A384;
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .calc-note {
+      font-size: 0.78rem;
+      color: #A89C92;
+      border-top: 1px solid #3E352F;
+      padding-top: 10px;
+    }
+
+    /* Interactive Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      user-select: none;
+    }
+
+    .check-card:hover {
+      border-color: var(--terracotta);
+    }
+
+    .check-card.done {
+      background: var(--surface-warm);
+      opacity: 0.82;
+    }
+
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--ink-muted);
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      color: transparent;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .check-card.done .check-box {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+    }
+
+    .check-content h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .check-card.done .check-content h3 {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+
+    .check-content p {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    /* Copyable Templates */
+    .template-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .template-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .template-pane {
+      display: none;
+    }
+
+    .template-pane.active {
+      display: block;
+    }
+
+    .template-text {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      white-space: pre-line;
+      margin-bottom: 14px;
+    }
+
+    .copy-btn {
+      background: var(--terracotta);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--terracotta-dark);
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      margin-top: 48px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      text-align: center;
+    }
+
+    .footer-cta h2 {
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .footer-cta p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      max-width: 480px;
+      margin: 0 auto 20px;
+    }
+
+    .primary-link {
+      display: inline-block;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-link:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .bonus-note {
+      margin-top: 18px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="#why">Why It Works</a>
+      <a href="#flow">3-Hour Flow</a>
+      <a href="#earnings">Earnings</a>
+      <a href="#steps">Checklist</a>
+      <a href="#templates" class="cta-pill">Copy Templates</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow">Nairobi &bull; Airbnb Experiences Playbook</div>
+      <h1>Turn Your Eye for Outfits into a <em>Personal Styling</em> Experience</h1>
+      <p class="lead">
+        You already know how to thrift hidden gems, build full outfits, and dress people with confidence. Here is how to package that exact skill for travelers &amp; expats on Airbnb.
+      </p>
+    </header>
+
+    <!-- Exact Industry Terms -->
+    <div class="terms-card">
+      <div class="terms-label">First — The Right Words for What You Do</div>
+      <h2>You aren't "just picking clothes." In fashion, that's three sought-after roles:</h2>
+      <p>
+        When writing your bio or pitching yourself on Airbnb under their <strong>Shopping &amp; Fashion</strong> category, these are the exact titles guests search for:
+      </p>
+      <div class="badge-row">
+        <div class="role-badge"><span>✦</span> Personal Stylist</div>
+        <div class="role-badge"><span>✦</span> Vintage &amp; Thrift Curator</div>
+        <div class="role-badge"><span>✦</span> Wardrobe Shopper</div>
+      </div>
+    </div>
+
+    <!-- Why Tourists Book This -->
+    <section id="why">
+      <div class="section-head">
+        <h2>Why Travelers Pay Well for This in Nairobi</h2>
+        <p>Nairobi's thrift (<em>mitumba</em>) scene is world-famous—but intimidating for visitors to navigate alone.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🧭</div>
+          <h3>Zero Maze Stress</h3>
+          <p>Tourists hear about Toi &amp; Gikomba Markets where vintage pieces cost KES 150–500, but worry about getting lost or overwhelmed.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">👗</div>
+          <h3>Styling &gt; Walking</h3>
+          <p>Basic tours just walk through stalls. You actually style flattering cuts, colors, shoes, and bags into complete looks.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🤝</div>
+          <h3>Local Prices</h3>
+          <p>You save guests from inflated tourist pricing by bargaining warmly in Swahili/Sheng with stall owners you already trust.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sample 3-Hour Flow -->
+    <section id="flow">
+      <div class="section-head">
+        <h2>A Winning 3-Hour Experience Flow</h2>
+        <p>Starting at <strong>Toi Market</strong> (near Kilimani/Adams Arcade) is ideal—it's close to where Airbnb guests stay, creative, and calmer than Gikomba.</p>
+      </div>
+      <div class="timeline">
+        <div class="step-item">
+          <div class="time-pill">30 mins<br/>Part 1</div>
+          <div class="step-body">
+            <h3>Coffee &amp; Personal Style Check</h3>
+            <p>Meet at a cosy café near Adams Arcade. Chat over coffee or chai about their sizes, style vibe, favorite colors, and what pieces they want to score.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="time-pill">2 hours<br/>Part 2</div>
+          <div class="step-body">
+            <h3>Curated Hunt at Your Best Stalls</h3>
+            <p>Lead them straight to your pre-vetted stalls for denim, jackets, dresses, purses, and shoes. Pull pieces for them, inspect zippers/seams, and handle price negotiations.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="time-pill">30 mins<br/>Part 3</div>
+          <div class="step-body">
+            <h3>The Magic Touch: Instant Tailor Fit</h3>
+            <p>Stop at a fast market <em>fundi</em> (tailor) for KES 200–400 waist nips or hems on the spot so their thrifted outfit fits like custom designer wear. Snap final outfit photos!</p>
+          </div>
+        </div>
+      </div>
+      <div class="tip-banner">
+        <strong>Important rule:</strong> Your Airbnb ticket covers your <em>styling &amp; guiding time</em> (+ their coffee). Guests bring their own small KES notes (KES 1,500–4,000) to pay vendors directly for the clothes they pick!
+      </div>
+    </section>
+
+    <!-- Interactive Earnings Calculator -->
+    <section id="earnings">
+      <div class="section-head">
+        <h2>What Could You Earn?</h2>
+        <p>Nairobi fashion &amp; styling experiences typically charge <strong>$35–$65 USD per guest</strong> (or $80+ for private 1-on-1 VIP styling).</p>
+      </div>
+      <div class="calc-card">
+        <div class="calc-grid">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Price per guest</span>
+                <strong id="priceVal">$45 USD</strong>
+              </div>
+              <input type="range" id="priceInput" min="30" max="85" step="5" value="45" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Guests per session</span>
+                <strong id="guestsVal">2 guests</strong>
+              </div>
+              <input type="range" id="guestsInput" min="1" max="4" step="1" value="2" />
+            </div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Sessions per week</span>
+                <strong id="toursVal">2 / week</strong>
+              </div>
+              <input type="range" id="toursInput" min="1" max="6" step="1" value="2" />
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="calc-sub">Estimated Monthly Take-Home</div>
+            <div class="calc-big" id="usdMonthly">$576</div>
+            <div class="calc-kes" id="kesMonthly">~KES 74,880 / month</div>
+            <div class="calc-note" id="perSessionNote">
+              $72 take-home per 3-hr session after Airbnb's 20% host fee.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Step Launch Checklist -->
+    <section id="steps">
+      <div class="section-head">
+        <h2>5 Steps to Get Approved on First Try</h2>
+        <p>Airbnb reviews every submission manually. Tap each step as you complete it (saved on your phone).</p>
+      </div>
+      <div class="checklist" id="checklist">
+        <div class="check-card" data-step="1">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <h3>1. Scout 6–8 Go-To Stalls &amp; 1 Tailor</h3>
+            <p>Walk Toi Market and pick reliable stalls for tops, denim, dresses, bags, and shoes, plus one friendly tailor for quick alterations.</p>
+          </div>
+        </div>
+        <div class="check-card" data-step="2">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <h3>2. Shoot 6–8 Bright "Mock Session" Photos</h3>
+            <p>Airbnb rejects selfies! Style one well-dressed friend for free and have someone take crisp daytime photos: chatting over coffee, sorting racks together, and the final styled outfit.</p>
+          </div>
+        </div>
+        <div class="check-card" data-step="3">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <h3>3. Highlight Your Boutique &amp; Sustainable Fashion</h3>
+            <p>In your application, mention your past online thrift shop, personal shopping clients, and love for eco-friendly circular fashion—Airbnb reviewers love sustainability.</p>
+          </div>
+        </div>
+        <div class="check-card" data-step="4">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <h3>4. Apply at airbnb.com/host/experiences</h3>
+            <p>Select <strong>Shopping &amp; Fashion</strong>, upload your photos, verify your National ID or Passport, and connect your bank account or Payoneer for payouts.</p>
+          </div>
+        </div>
+        <div class="check-card" data-step="5">
+          <div class="check-box">✓</div>
+          <div class="check-content">
+            <h3>5. Bonus: Post 2 Short Reels &amp; Cross-List</h3>
+            <p>Film a 20-second TikTok/Reel (<em>"Styling a full vintage outfit in Nairobi for under $15"</em>) and list the same tour on GetYourGuide or Viator for extra bookings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ready-to-Copy Listing Starter Kit -->
+    <section id="templates">
+      <div class="section-head">
+        <h2>Ready-to-Copy Airbnb Listing Kit</h2>
+        <p>Don't stare at a blank screen—copy these straight into your Airbnb application and tweak them in your own voice.</p>
+      </div>
+
+      <div class="template-tabs">
+        <button class="tab-btn active" data-tab="titles">Title Ideas</button>
+        <button class="tab-btn" data-tab="whatwedo">What We'll Do</button>
+        <button class="tab-btn" data-tab="bio">About Your Host</button>
+      </div>
+
+      <div class="template-box">
+        <div class="template-pane active" id="pane-titles">
+          <div class="template-text" id="text-titles">• Personal Thrift Styling & Vintage Treasure Hunt in Nairobi
+• Thrift & Style Like a Local: Curated Nairobi Market Makeover
+• Sustainable Vintage Shopping & Instant Tailoring with a Stylist</div>
+          <button class="copy-btn" data-copy="text-titles">Copy Title Ideas</button>
+        </div>
+
+        <div class="template-pane" id="pane-whatwedo">
+          <div class="template-text" id="text-whatwedo">Skip the tourist traps and experience Nairobi's iconic vintage fashion scene with your own personal stylist!
+
+1. Style & Vibe Consult (30 mins): We'll kick off over coffee near Kilimani to chat about your personal style, sizing, flattering colors, and the dream pieces you want to add to your wardrobe.
+
+2. Curated Market Hunt (2 hours): Together we'll head into my favorite tucked-away stalls at Toi Market—famous among Nairobi creatives for one-of-a-kind denim, jackets, dresses, vintage bags, and shoes. Instead of feeling overwhelmed by thousands of racks, I'll pull pieces tailored to you, build complete head-to-toe outfits, check garment quality, and negotiate true local prices on your behalf.
+
+3. Custom Market Tailoring (30 mins): Found an amazing piece that needs a quick nip at the waist or hem? We'll visit my go-to local fundi (tailor) for on-the-spot alterations so you walk away with sustainable outfits that fit like they were made for you.</div>
+          <button class="copy-btn" data-copy="text-whatwedo">Copy Description</button>
+        </div>
+
+        <div class="template-pane" id="pane-bio">
+          <div class="template-text" id="text-bio">Hi, I'm Joy! I'm a Nairobi-based personal stylist, thrift curator, and psychology graduate with a lifelong love for helping people feel confident in what they wear. Before hosting experiences, I ran my own curated thrift boutique—sourcing vintage outfits, shoes, and bags and dressing private clients from head to toe. I know Nairobi's markets inside out and can't wait to help you uncover pieces you'll wear for years!</div>
+          <button class="copy-btn" data-copy="text-bio">Copy Host Bio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer CTA -->
+    <footer class="footer-cta">
+      <h2>Ready to Put Together Your Draft?</h2>
+      <p>You can save a draft on Airbnb anytime—no fee to apply, and nothing goes public until you hit submit.</p>
+      <a class="primary-link" href="https://www.airbnb.com/host/experiences" target="_blank" rel="noopener noreferrer">
+        Open Airbnb Experience Portal &rarr;
+      </a>
+      <div class="bonus-note">
+        Fun bonus: This exact skill travels anywhere—if you study abroad in Europe later, vintage styling tours earn $65–$95/guest there too!
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Earnings Calculator
+    const priceInput = document.getElementById('priceInput');
+    const guestsInput = document.getElementById('guestsInput');
+    const toursInput = document.getElementById('toursInput');
+    const priceVal = document.getElementById('priceVal');
+    const guestsVal = document.getElementById('guestsVal');
+    const toursVal = document.getElementById('toursVal');
+    const usdMonthly = document.getElementById('usdMonthly');
+    const kesMonthly = document.getElementById('kesMonthly');
+    const perSessionNote = document.getElementById('perSessionNote');
+
+    const KES_RATE = 130;
+
+    function updateCalc() {
+      const price = Number(priceInput.value);
+      const guests = Number(guestsInput.value);
+      const tours = Number(toursInput.value);
+
+      priceVal.textContent = '$' + price + ' USD';
+      guestsVal.textContent = guests + (guests === 1 ? ' guest' : ' guests');
+      toursVal.textContent = tours + ' / week';
+
+      const grossPerSession = price * guests;
+      const netPerSession = Math.round(grossPerSession * 0.8); // after 20% Airbnb fee
+      const monthlyNetUsd = netPerSession * tours * 4;
+      const monthlyNetKes = monthlyNetUsd * KES_RATE;
+
+      usdMonthly.textContent = '$' + monthlyNetUsd.toLocaleString();
+      kesMonthly.textContent = '~KES ' + monthlyNetKes.toLocaleString() + ' / month';
+      perSessionNote.textContent =
+        '$' + netPerSession + ' (~KES ' + (netPerSession * KES_RATE).toLocaleString() + ') take-home per 3-hr session after Airbnb\'s 20% fee.';
+    }
+
+    [priceInput, guestsInput, toursInput].forEach(el => el.addEventListener('input', updateCalc));
+    updateCalc();
+
+    // Persistent Checklist
+    const cards = document.querySelectorAll('.check-card');
+    const saved = JSON.parse(localStorage.getItem('joy_airbnb_steps') || '{}');
+
+    cards.forEach(card => {
+      const key = card.dataset.step;
+      if (saved[key]) card.classList.add('done');
+
+      card.addEventListener('click', () => {
+        card.classList.toggle('done');
+        saved[key] = card.classList.contains('done');
+        localStorage.setItem('joy_airbnb_steps', JSON.stringify(saved));
+      });
+    });
+
+    // Template Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panes = document.querySelectorAll('.template-pane');
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panes.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Copy to Clipboard
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      const originalLabel = btn.textContent;
+      btn.addEventListener('click', async () => {
+        const targetText = document.getElementById(btn.dataset.copy).textContent;
+        try {
+          await navigator.clipboard.writeText(targetText);
+          btn.textContent = 'Copied! ✓';
+          setTimeout(() => { btn.textContent = originalLabel; }, 1800);
+        } catch (err) {
+          btn.textContent = 'Select text above to copy';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
